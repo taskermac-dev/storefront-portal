@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+coverage.xml
+.coverage
+.DS_Store
