@@ -1,4 +1,4 @@
-# storefront-web
+# storefront-portal
 
 A full-stack repo with two toolchains and **no root project file**:
 
