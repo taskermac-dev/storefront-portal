@@ -1,4 +1,4 @@
-# demo-react-python
+# storefront-web
 
 A full-stack repo with two toolchains and **no root project file**:
 
