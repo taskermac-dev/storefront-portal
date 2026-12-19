@@ -20,13 +20,19 @@ jobs:
         with:
           node-version: "22"
       - name: Install dependencies
-        run: npm install
+        run: |-
+          [ -e package.json ] || { echo "no package.json found for the Node toolchain: skipping"; exit 0; }
+          npm install
       - name: Test with coverage
-        run: npm test -- --coverage --coverageReporters=lcov
+        run: |-
+          [ -e package.json ] || { echo "no package.json found for the Node toolchain: skipping"; exit 0; }
+          shell="$(mktemp)"
+          printf '#!/bin/bash\nexec bash -o pipefail "$@"\n' > "$shell"
+          chmod +x "$shell"
+          npm test --script-shell="$shell"
+          test -s coverage/lcov.info || { echo "coverage/lcov.info is missing or empty: the test run wrote no lcov coverage" >&2; exit 1; }
       - name: Analyze
         uses: sonarsource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8
-        with:
-          projectBaseDir: .
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
