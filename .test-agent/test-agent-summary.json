@@ -1,6 +1,6 @@
 {
   "repo": "storefront-web",
-  "branch": "main",
+  "branch": "master",
   "coverage_pct": 89.7,
   "lines_to_cover": 29,
   "uncovered_lines": 3,
